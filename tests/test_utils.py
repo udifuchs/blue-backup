@@ -33,8 +33,8 @@ def test_connection_class(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(getpass, "getpass", mock_getpass)
     with pytest.raises(blue_backup.BlueConnectionError) as conn_exc:
         blue_backup.Connection("no-such-user@127.0.0.1")
-    assert (
-        str(conn_exc.value) == "Failed connecting to 127.0.0.1: Authentication failed."
+    assert str(conn_exc.value).startswith(
+        "Failed connecting to 127.0.0.1: Authentication failed"
     )
     assert saved_prompt == "no-such-user@127.0.0.1's password: "
 

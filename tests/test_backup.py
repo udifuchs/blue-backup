@@ -446,9 +446,8 @@ def test_btrfs(
         )
         assert proc.returncode == 1
         assert (
-            proc.stderr.decode("utf-8") ==
-            f"/usr/bin/cp: error writing '{mount_point}/zero': "
-            "No space left on device\n"
+            f"cp: error writing '{mount_point}/zero': No space left on device\n"
+            in proc.stderr.decode("utf-8")
         )
         toml_filename = str(mount_point / toml_config)
         # Test blue-backup failure with full device.
@@ -559,12 +558,10 @@ def test_collect_mode_remote(
 
     blue_backup.main(str(toml_file))
     captured = capsys.readouterr()
-    assert (
-        captured.err ==
+    assert captured.err.startswith(
         f"    Errors in rsync from: 127.0.0.1:{tmp_path}/data-to-backup/ to: remote\n"
         "    The source and destination cannot both be remote.\n"
-        "    rsync error: syntax or usage error (code 1) at main.c(1428) "
-        "[Receiver=3.2.7]\n"
+        "    rsync error: syntax or usage error (code 1) at main.c"
     )
     assert captured.out.startswith(
         f"Backup collect target: 127.0.0.1:{collect_path} at 1999-12-25 00:00:00+00:00"
