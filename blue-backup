@@ -217,7 +217,7 @@ class Path(pathlib.Path):
     """A Path class that can handle string formatting."""
 
     if sys.version_info < (3, 12):
-        _flavour = pathlib.Path()._flavour
+        _flavour = pathlib.Path()._flavour  # pylint: disable=no-member
 
     @property
     def address(self) -> str | None:
