@@ -11,7 +11,7 @@ import runpy
 import shutil
 import subprocess
 import sys
-from typing import Iterator
+from collections.abc import Iterator
 
 if sys.version_info >= (3, 11):
     from typing import Self
@@ -439,6 +439,8 @@ def test_btrfs(
             return
 
         (mount_point / "data-to-backup" / "new-file.txt").touch()
+        # Create placeholder file to free some space after btrfs is full:
+        (mount_point / "data-to-backup" / "tmp-file.txt").write_text("Hello" * 1000)
         # Fill up the btrfs with zeros:
         proc = subprocess.run(
             ["/usr/bin/cp", "/dev/zero", str(mount_point / "zero")],
@@ -449,6 +451,8 @@ def test_btrfs(
             f"cp: error writing '{mount_point}/zero': No space left on device\n"
             in proc.stderr.decode("utf-8")
         )
+        # Remove the placeholder file:
+        (mount_point / "data-to-backup" / "tmp-file.txt").unlink()
         toml_filename = str(mount_point / toml_config)
         # Test blue-backup failure with full device.
         with pytest.raises(SystemExit, match="1"):

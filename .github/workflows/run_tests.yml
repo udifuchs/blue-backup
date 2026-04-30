@@ -22,7 +22,6 @@ jobs:
     strategy:
       matrix:
         # Run on earliest and latest supported python versions.
-        # But setuptools 77.0.3 requires python >= 3.9
         python-version: [ "3.9", "3.14" ]
     steps:
       - uses: actions/checkout@v4

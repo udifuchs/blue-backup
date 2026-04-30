@@ -16,8 +16,8 @@ import stat
 import subprocess
 import sys
 import time
-from collections.abc import Iterator
-from typing import BinaryIO, Dict, List, Literal, Sequence, cast
+from collections.abc import Iterator, Sequence
+from typing import BinaryIO, Literal, cast
 
 if sys.version_info >= (3, 11):
     from typing import Self
@@ -234,7 +234,7 @@ class Path(pathlib.Path):
             return type(self)(local_folder)
         return self
 
-    class _Default(Dict[str, str]):
+    class _Default(dict[str, str]):
         def __missing__(self, key: str) -> str:
             return key.join(["{", "}"])
 
@@ -260,7 +260,7 @@ TOMLValue: TypeAlias = """(
 )"""
 
 
-class TOMLDict(Dict[str, TOMLValue]):
+class TOMLDict(dict[str, TOMLValue]):
     """A python dict holding TOML table."""
 
     def __init__(self, toml_dict: dict[str, TOMLValue], name: str) -> None:
@@ -299,7 +299,7 @@ class TOMLDict(Dict[str, TOMLValue]):
             isinstance(value, list) and
             all(isinstance(sub_value, str) for sub_value in value)
         ):
-            return cast(List[str], value)
+            return cast(list[str], value)
         raise BlueError(
             f"Expected array of strings for '{name}' in {self.name} got: {value}"
         )
