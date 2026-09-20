@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = ["collections.abc"]
 import contextlib
 import datetime
 import os

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+__lazy_modules__ = ["collections.abc"]
 import argparse
 import contextlib
 import dataclasses
