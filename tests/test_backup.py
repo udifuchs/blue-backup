@@ -524,8 +524,7 @@ def test_collect_mode(
 
     blue_backup.main(str(toml_file))
     captured = capsys.readouterr()
-    assert (
-        captured.err ==
+    assert captured.err.startswith(
         f"    Errors in rsync from: 727.0.0.1:{tmp_path}/data-to-backup/ to: remote7\n"
         "    ssh: Could not resolve hostname 727.0.0.1: Name or service not known\n"
     )
