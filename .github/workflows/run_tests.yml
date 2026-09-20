@@ -23,12 +23,12 @@ jobs:
       matrix:
         # Run on earliest and latest supported python versions.
         python-version: [ "3.9", "3.15" ]
-        allow-prereleases: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
+          allow-prereleases: true
       - name: setup ssh for tests
         run: |
           sudo ssh-keygen -t "rsa" -f ~root/.ssh/id_rsa -N ""
