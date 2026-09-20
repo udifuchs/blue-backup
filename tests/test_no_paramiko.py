@@ -1,4 +1,5 @@
 """Test blue-backup when paramiko package is missing."""
+# Copyright (c) 2024 Udi Fuchs
 
 from __future__ import annotations
 

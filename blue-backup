@@ -1,5 +1,6 @@
 #! /usr/bin/env python3
 """Backup using rsync."""
+# Copyright (c) 2024 Udi Fuchs
 
 from __future__ import annotations
 

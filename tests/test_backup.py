@@ -1,4 +1,5 @@
 """Test functionality of blue-backup."""
+# Copyright (c) 2024 Udi Fuchs
 
 from __future__ import annotations
 

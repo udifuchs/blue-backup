@@ -1,4 +1,5 @@
 """Test utility classes for blue-backup."""
+# Copyright (c) 2024 Udi Fuchs
 
 import getpass
 import os
