@@ -270,3 +270,8 @@ History
 #### 1.0.0 (2026-01-19)
 
 * Initial release.
+
+#### 1.1.0 (2026-09-20)
+
+* Add python 3.15 to tests.
+* Drop support for python 3.8.
