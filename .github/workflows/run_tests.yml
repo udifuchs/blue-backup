@@ -45,4 +45,4 @@ jobs:
           pip install tox
       - name: run pytest
         # Mounting the btrfs partition requires sudo:
-        run: sudo tox run -e py3,no-paramiko
+        run: sudo env "PATH=$PATH" tox run -e py3,no-paramiko
