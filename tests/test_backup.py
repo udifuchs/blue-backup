@@ -61,6 +61,7 @@ datetime.datetime = FakeDatetime  # type: ignore[misc]
 def test_basic_fs(
     tmp_path: pathlib.Path,
     capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
     *,
     toml_config: str,
     short_test: bool,
@@ -72,6 +73,7 @@ def test_basic_fs(
     shutil.copytree("tests/data-to-backup", tmp_path / "data-to-backup")
 
     FakeDatetime.fake_today = FIRST_FAKE_DATE
+    monkeypatch.setattr(datetime, "datetime", FakeDatetime)
 
     target_path = tmp_path / "target"
     # Try and fail backup to non-existing target folder:
@@ -425,6 +427,7 @@ def test_btrfs_mount_point(tmp_path: pathlib.Path) -> None:
 def test_btrfs(
     tmp_path: pathlib.Path,
     capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
     *,
     toml_config: str,
     short_test: bool,
@@ -433,7 +436,7 @@ def test_btrfs(
     with btrfs_mount_point(tmp_path) as mount_point:
         # Run the local test in the btrfs:
         test_basic_fs(
-            mount_point, capsys,
+            mount_point, capsys, monkeypatch,
             toml_config=toml_config, short_test=short_test
         )
 
@@ -478,11 +481,12 @@ def test_btrfs(
 def test_remote_target_and_source(
     tmp_path: pathlib.Path,
     capsys: pytest.CaptureFixture[str],
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """Test backup to a remote target and source location."""
     with pytest.raises(AssertionError) as exc_info:
         test_basic_fs(
-            tmp_path, capsys,
+            tmp_path, capsys, monkeypatch,
             toml_config="blue-remote-target-and-source.toml", short_test=True
         )
     assert "The source and destination cannot both be remote." in str(exc_info.value)
